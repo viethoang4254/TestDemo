@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { userService } from '@/features/users/services/userService';
+import { dashboardService } from '@/features/dashboard/services/dashboardService';
 import Link from 'next/link';
 import {
   Users,
@@ -29,7 +29,7 @@ export default function DashboardPage() {
 
   const { data: stats } = useQuery({
     queryKey: ['stats'],
-    queryFn: userService.getDashboardStats,
+    queryFn: dashboardService.getDashboardStats,
     enabled: !!isAdmin,
   });
 

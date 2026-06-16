@@ -1,5 +1,5 @@
 import apiClient from '@/shared/api/client';
-import type { DashboardStats, PageResponse, ProfileFormValues, User } from '@/shared/types';
+import type { PageResponse, ProfileFormValues, User } from '@/shared/types';
 
 export const userService = {
   async getUsers(params: { page: number; size: number }) {
@@ -14,11 +14,6 @@ export const userService = {
 
   async updateProfile(payload: ProfileFormValues) {
     const response = await apiClient.put<User>('/users/me', payload);
-    return response.data;
-  },
-
-  async getDashboardStats() {
-    const response = await apiClient.get<DashboardStats>('/users/stats');
     return response.data;
   },
 
